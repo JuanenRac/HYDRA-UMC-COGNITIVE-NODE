@@ -27,6 +27,7 @@ from .access import bind_warning, is_loopback, load_token
 from .server_identity import identity_key_from
 from .api import CognitiveNodeServer
 from .autonomy import AutonomyPolicy, load_autonomy_config
+from .llm_tools import TOOLS_CONFIG_ENV, ToolGate, load_tools_config
 from .family_mqtt import FamilyPublisher, load_mqtt_config
 from .npu import NpuScheduler, load_npu_config
 from .family import check_family_status, env_versions, family_status_to_dict, load_minimum_versions
@@ -149,6 +150,12 @@ def _run_serve(addr: str, port: int, workspace: Path, models_dir: Path | None = 
                 if not token and identity_key is None and not is_loopback(addr):
                     raise ValueError("the autonomy policy answers whether an AI output may move hardware: it needs a bearer token (--token-file) when the address is not loopback")
                 autonomy = AutonomyPolicy(policy_config)
+        tools = None
+        tools_file = os.environ.get(TOOLS_CONFIG_ENV)
+        if tools_file:
+            tools_config = load_tools_config(tools_file)
+            if tools_config.enabled:
+                tools = ToolGate(tools_config)
         if mqtt_config:
             mqtt = load_mqtt_config(mqtt_config)
             if mqtt.enabled:
@@ -157,7 +164,7 @@ def _run_serve(addr: str, port: int, workspace: Path, models_dir: Path | None = 
                     health = {h.name: health_to_dict(h) for h in probe_family(workspace)} if probe else None
                     return family_status_to_dict(statuses, check_shared_models(_REPO_ROOT, models_dir), health, load_minimum_versions())
                 publisher = FamilyPublisher(mqtt, snapshot)
-        server = CognitiveNodeServer((addr, port), workspace, _REPO_ROOT, models_dir, token, max_threads, narrator, autonomy, scheduler, publisher)
+        server = CognitiveNodeServer((addr, port), workspace, _REPO_ROOT, models_dir, token, max_threads, narrator, autonomy, scheduler, publisher, tools)
         server.identity_key = identity_key
     except ValueError as error:
         print(f"[cognitive-node] error: {error}", file=sys.stderr)

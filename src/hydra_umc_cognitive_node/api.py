@@ -18,6 +18,7 @@ from . import __version__
 from .access import HEALTH_PATH
 from .http_common import DEFAULT_MAX_THREADS, SOCKET_TIMEOUT_SECONDS, BoundedThreadingHTTPServer, query_params, read_json_object, reject_unauthorized, write_error, write_json
 from .autonomy import AutonomyPolicy, AutonomyRequestError
+from .llm_tools import ToolGate
 from .family_mqtt import FamilyPublisher
 from .llm import LlmBusy, LlmRequestError, LlmUnavailable, Narrator
 from .npu import NpuBusy, NpuRequestError, NpuScheduler
@@ -58,7 +59,8 @@ class Handler(HealthRouteMixin, MetricsHandlerMixin, BaseHTTPRequestHandler):
         path = urlparse(self.path).path
         server = self.server
         routes = {"/narrative": server.narrator is not None, "/autonomy/evaluate": server.autonomy is not None,
-                  "/npu/acquire": server.scheduler is not None, "/npu/release": server.scheduler is not None}
+                  "/npu/acquire": server.scheduler is not None, "/npu/release": server.scheduler is not None,
+                  "/tools/check": server.tools is not None}
         if not routes.get(path):
             _write_error(self, 404, "not found")  # a route does not exist while the feature behind it is off
             return
@@ -72,6 +74,10 @@ class Handler(HealthRouteMixin, MetricsHandlerMixin, BaseHTTPRequestHandler):
             return
         if path == "/autonomy/evaluate":
             self._autonomy(body)
+            return
+        if path == "/tools/check":
+            assert self.server.tools is not None
+            _write_json(self, 200, self.server.tools.check(body.get("call")))
             return
         if path in ("/npu/acquire", "/npu/release"):
             self._npu(path, body)
@@ -169,6 +175,8 @@ class Handler(HealthRouteMixin, MetricsHandlerMixin, BaseHTTPRequestHandler):
                 _write_error(self, 400, "limit must be a whole number from 1 to 500")
                 return
             _write_json(self, 200, {"entries": self.server.autonomy.audit.recent(int(limit))})
+        elif path == "/tools" and self.server.tools is not None:
+            _write_json(self, 200, self.server.tools.describe())
         elif path == "/npu" and self.server.scheduler is not None:
             _write_json(self, 200, self.server.scheduler.stats())
         elif path == "/family-mqtt" and self.server.publisher is not None:
@@ -192,6 +200,7 @@ class CognitiveNodeServer(BoundedThreadingHTTPServer):
         autonomy: AutonomyPolicy | None = None,
         scheduler: NpuScheduler | None = None,
         publisher: FamilyPublisher | None = None,
+        tools: ToolGate | None = None,
     ) -> None:
         super().__init__(address, Handler, max_threads)
         # empty means no token (see access.py); with one, every route but the health path needs it
@@ -205,3 +214,5 @@ class CognitiveNodeServer(BoundedThreadingHTTPServer):
         self.autonomy = autonomy
         self.scheduler = scheduler
         self.publisher = publisher
+        # the tools a language model may ask for and the check of a call (llm_tools.py) exist only when the tools file switches them on
+        self.tools = tools
