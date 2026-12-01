@@ -164,8 +164,9 @@ def _run_serve(addr: str, port: int, workspace: Path, models_dir: Path | None = 
                     health = {h.name: health_to_dict(h) for h in probe_family(workspace)} if probe else None
                     return family_status_to_dict(statuses, check_shared_models(_REPO_ROOT, models_dir), health, load_minimum_versions())
                 publisher = FamilyPublisher(mqtt, snapshot)
-        server = CognitiveNodeServer((addr, port), workspace, _REPO_ROOT, models_dir, token, max_threads, narrator, autonomy, scheduler, publisher, tools)
+        server = CognitiveNodeServer((addr, port), workspace, _REPO_ROOT, models_dir, token, max_threads, narrator, autonomy, scheduler, publisher)
         server.identity_key = identity_key
+        server.tools = tools
     except ValueError as error:
         print(f"[cognitive-node] error: {error}", file=sys.stderr)
         return 2

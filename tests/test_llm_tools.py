@@ -245,13 +245,17 @@ def test_serve_builds_the_gate_only_from_an_enabled_file(tmp_path: Path, monkeyp
     class Stop(Exception):
         pass
 
-    real = main_module.CognitiveNodeServer
+    class Fake:
+        def __init__(self, *args: object, **kwargs: object) -> None:
+            self.identity_key = None
 
-    def fake(*args: object, **kwargs: object) -> object:
-        seen.append(args[-1])  # type: ignore[arg-type]
-        raise Stop
+        def __setattr__(self, name: str, value: object) -> None:
+            object.__setattr__(self, name, value)
+            if name == "tools":
+                seen.append(value)  # type: ignore[arg-type]
+                raise Stop
 
-    monkeypatch.setattr(main_module, "CognitiveNodeServer", fake)
+    monkeypatch.setattr(main_module, "CognitiveNodeServer", Fake)
     path = tmp_path / "tools.json"
     for enabled, expected in ((True, True), (False, False)):
         path.write_text(json.dumps({**RAW, "enabled": enabled}), encoding="utf-8")
@@ -261,4 +265,3 @@ def test_serve_builds_the_gate_only_from_an_enabled_file(tmp_path: Path, monkeyp
         assert isinstance(seen[-1], ToolGate) is expected
     path.write_text("{", encoding="utf-8")
     assert main_module._run_serve("127.0.0.1", 0, Path(".")) == 2  # noqa: SLF001
-    assert real is not None
