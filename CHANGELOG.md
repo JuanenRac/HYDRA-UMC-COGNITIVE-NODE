@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here.
 
-## [Unreleased]
+## [0.2.3]
 
 - **The tools a language model may ask for are a closed list checked on the server (`HYDRA_UMC_COGNITIVE_NODE_TOOLS_CONFIG`, `docs/TOOLS.md`):** off by default (`GET /tools` and `POST /tools/check` answer 404 while it is off). A tool exists only when the file lists it; its arguments are exactly the declared ones, each with its type and an enumeration, a range or a short text of an allowed shape (a free text cannot be declared); a name that stands for raw motion or raw bus access is refused when the file is read. A call is answered as understood or refused with a stable reason code, and nothing is carried out here.
 - **Token and password files saved with a byte order mark are read:** a file written by an editor of Windows as "UTF-8 with BOM" kept the mark in front of the secret, so the credential was refused or could not be sent in a header. The mark is dropped now; a file in another encoding (UTF-16) is refused with a clear message. The same holds for the identity key file of the server (shared module of the SDK).
