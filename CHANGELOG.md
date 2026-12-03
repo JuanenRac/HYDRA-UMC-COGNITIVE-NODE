@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+- **The refusals of the confirmation proof are covered by tests:** malformed, forged, expired and misdirected proofs, a validity window that is not acceptable, and key files that cannot be used.
+
 ## [0.2.3]
 
 - **The tools a language model may ask for are a closed list checked on the server (`HYDRA_UMC_COGNITIVE_NODE_TOOLS_CONFIG`, `docs/TOOLS.md`):** off by default (`GET /tools` and `POST /tools/check` answer 404 while it is off). A tool exists only when the file lists it; its arguments are exactly the declared ones, each with its type and an enumeration, a range or a short text of an allowed shape (a free text cannot be declared); a name that stands for raw motion or raw bus access is refused when the file is read. A call is answered as understood or refused with a stable reason code, and nothing is carried out here.
