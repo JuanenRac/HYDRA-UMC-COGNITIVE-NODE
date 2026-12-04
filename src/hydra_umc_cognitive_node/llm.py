@@ -23,7 +23,6 @@ Everything tuned lives in the JSON file given with ``--llm-config``; without it,
 from __future__ import annotations
 
 import json
-import math
 import re
 import threading
 from dataclasses import dataclass, field
@@ -31,6 +30,7 @@ from pathlib import Path
 from typing import Any, Protocol
 
 from .npu import NpuBusy, NpuScheduler
+from hydra_umc_cognitive_node.finite import is_finite
 
 LANGUAGES = ("en", "es", "de", "fr", "it", "ja", "zh", "pt")
 DIRECTIONS = ("up", "down", "flat")
@@ -123,7 +123,7 @@ class Facts:
 
 
 def _finite(value: Any, name: str) -> float:
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not is_finite(value):
         raise LlmRequestError(f'"{name}" must be a finite number')
     return float(value)
 

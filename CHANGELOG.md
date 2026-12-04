@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **A number too large for a float is refused instead of failing with an overflow:** every check of a finite number now goes through one helper, and a test keeps `math.isfinite` from being called anywhere else in the package.
+
 - **The refusals of the confirmation proof are covered by tests:** malformed, forged, expired and misdirected proofs, a validity window that is not acceptable, and key files that cannot be used.
 
 ## [0.2.3]
