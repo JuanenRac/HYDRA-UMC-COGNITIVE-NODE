@@ -13,7 +13,7 @@
     "src/hydra_umc_cognitive_node/health_route.py": "81dcd10ef5be0d282794a8e92dee8fe1aebe94e699339d2a68de166b2b11cb23",
     "src/hydra_umc_cognitive_node/http_common.py": "8aec248d82a2b7377b8dab9cf941ece425742b64201c568236ee4222d3855fd6",
     "src/hydra_umc_cognitive_node/model_weights.py": "a5736f4c0aabd5ff0bfeeb844818541704bb6677fb0f65d559cb9ebdadebdcba",
-    "src/hydra_umc_cognitive_node/server_identity.py": "36cee82a8becef9a4f80e278f6dbebd68eac580aede0cda542766160d5359e65",
+    "src/hydra_umc_cognitive_node/server_identity.py": "b32490cd297c91940dc53fd7ee000850a7520ec94123b1d618df412aafa92a33",
     "src/hydra_umc_cognitive_node/service_metrics.py": "aae9a8bd7f5be971431bc3a4af806ea889fcf998447f56f9e03b3a770b0a4cbb",
     "tools/_doc_policy.py": "f517672d758b2068c6bb195f259d306bdc3189188841fa5f959e433ae1e512fd",
     "tools/_readme_parity.py": "f93b54bfb79ebeca2bbc0298d0a190e141bec1fe62c374e8d9590d056b0a9f51",
