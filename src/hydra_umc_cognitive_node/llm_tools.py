@@ -26,11 +26,11 @@ name and description is in that file, none in the code.
 from __future__ import annotations
 
 import json
-import math
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+from hydra_umc_cognitive_node.finite import is_finite
 
 TOOLS_CONFIG_ENV = "HYDRA_UMC_COGNITIVE_NODE_TOOLS_CONFIG"
 TYPES = ("string", "integer", "number", "boolean")
@@ -81,7 +81,7 @@ class ToolsConfig:
 
 
 def _number(value: object, what: str) -> float:
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not is_finite(value):
         raise ToolsConfigError(f"{what} must be a finite number")
     return float(value)
 
@@ -174,9 +174,9 @@ def _fits_type(value: object, kind: str) -> bool:
     if isinstance(value, bool):
         return False
     if kind == "integer":
-        return isinstance(value, int) or (isinstance(value, float) and math.isfinite(value) and value == int(value))
+        return isinstance(value, int) or (isinstance(value, float) and is_finite(value) and value == int(value))
     if kind == "number":
-        return isinstance(value, (int, float)) and math.isfinite(value)
+        return isinstance(value, (int, float)) and is_finite(value)
     return isinstance(value, str)
 
 
