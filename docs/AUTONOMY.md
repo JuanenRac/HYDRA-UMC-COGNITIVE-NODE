@@ -48,4 +48,6 @@ The policy and the routes run and are tested with requests that stand in for the
 
 ## Confirmation proof (off by default)
 
+**On by default.** Without a key file nothing is allowed to execute (`needs_confirmation`, `proof_required`); `"confirmationProof": {"required": false}` takes the caller's `humanConfirmed` as it was before.
+
 `"confirmationProof": {"required": true, "approvalKeyFile": "...", "voiceKeyFile": "..."}` makes `execute_with_confirmation` need more than `humanConfirmed`: the question carries `subjectId` (the robot or machine) and `confirmationProof`, the `ConfirmationProof` of HYDRA-UMC-SDK that the VLA engine (`kind` `approval`) or the voice interface (`kind` `voice`) signed with the key of that file. It must be genuine, current, for this `actionId` and `subjectId`, and it is accepted once (the memory of used proofs lives in the process). Otherwise the answer is `proof_required` or `proof_invalid`.

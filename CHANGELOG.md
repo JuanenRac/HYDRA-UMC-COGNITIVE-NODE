@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Saying "a person confirmed it" is no longer enough to execute (behaviour change):** `execute_with_confirmation` was granted on the flag `humanConfirmed` that the caller sends. It now needs the signed proof of that action (`confirmationProof` with `approvalKeyFile` or `voiceKeyFile`); with no key configured the answer is `needs_confirmation`. `"confirmationProof": {"required": false}` restores the old behaviour.
+
 - **Every tool a model may ask for has a category:** `read` or `propose` (`"category"` in the tools file; `propose` when it says nothing), and `GET /tools` and `POST /tools/check` answer it. The list of forbidden words in a name stays as a second net, and the documentation no longer presents it as the guarantee.
 
 - **A web page can no longer use this service through the browser of its own machine:** with no token configured, a page opened on the same computer could point its domain at 127.0.0.1 (DNS rebinding) and read from and post to the API. While the service listens on loopback with no token, a request whose `Host` or `Origin` header does not name this machine now gets `421`; `HYDRA_UMC_COGNITIVE_NODE_ALLOWED_HOSTS` lists other names to accept (comma separated). A service with a token is not affected.

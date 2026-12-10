@@ -25,7 +25,14 @@ ASK = {"source": "voice-ui", "kind": "intent", "actionId": "move-1", "level": "e
 
 
 def _policy(sources=None, **over) -> AutonomyPolicy:
+    over.setdefault("require_proof", False)  # these tests are about levels and the audit; the proof has its own file
     return AutonomyPolicy(AutonomyConfig(enabled=True, sources=sources or {"voice-ui": "execute_with_confirmation", "vla-engine": "propose"}, **over))
+
+
+def test_without_a_proof_key_the_word_of_the_caller_executes_nothing():
+    policy = AutonomyPolicy(parse_autonomy_config({"enabled": True, "sources": {"voice-ui": "execute_with_confirmation"}}))
+    answer = policy.evaluate({"source": "voice-ui", "kind": "move", "actionId": "a1", "level": "execute_with_confirmation", "humanConfirmed": True})
+    assert (answer["decision"], answer["reason"]) == ("needs_confirmation", "proof_required")
 
 
 def test_it_is_off_by_default():

@@ -34,8 +34,10 @@ class Proof(unittest.TestCase):
     def test_the_node_asks_for_the_proof_only_when_switched_on(self):
         question = {"source": "vla", "kind": "move", "actionId": "f" * 64, "level": "execute_with_confirmation", "humanConfirmed": True}
         sources = {"vla": "execute_with_confirmation"}
-        off = AutonomyPolicy(parse_autonomy_config({"enabled": True, "sources": sources}))
+        off = AutonomyPolicy(parse_autonomy_config({"enabled": True, "sources": sources, "confirmationProof": {"required": False}}))
         self.assertEqual(off.evaluate(question)["decision"], "allow")
+        # not said either way, the proof is asked for, and with no key nothing passes
+        self.assertEqual(AutonomyPolicy(parse_autonomy_config({"enabled": True, "sources": sources})).evaluate(question)["reason"], "proof_required")
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "approval.key"
             path.write_bytes(KEY)

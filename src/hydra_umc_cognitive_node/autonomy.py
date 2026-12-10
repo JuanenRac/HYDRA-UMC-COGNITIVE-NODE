@@ -16,8 +16,9 @@ The policy is a JSON file (``--autonomy-config``). A source that is not listed g
 service can never move hardware before somebody wrote it down. Anything that is not understood is a refusal, never a grant. Every decision is appended to an
 audit log chained by SHA-256, so a line that is removed or edited breaks the chain. The log holds identifiers and the decision, never the content of a proposal.
 
-The confirmation flag is what the caller says: the node does not see the person. The route therefore needs the bearer token whenever the node is reachable from
-the network, and who may call it is the operator's decision (see docs/AUTONOMY.md).
+The node does not see the person, so the flag `humanConfirmed`, which is only what the caller says, is not enough: `execute_with_confirmation` asks for a
+signed proof of that very action unless the policy says `"confirmationProof": {"required": false}`. With no proof key configured nothing is allowed to execute.
+The route needs the bearer token whenever the node is reachable from the network, and who may call it is the operator's decision (see docs/AUTONOMY.md).
 """
 from __future__ import annotations
 
@@ -151,7 +152,7 @@ class AutonomyConfig:
     audit_file: str | None = None
     audit_max_bytes: int = 10 * 1024 * 1024
     audit_memory: int = 200
-    require_proof: bool = False                 # execute_with_confirmation needs a ConfirmationProof, not only the flag humanConfirmed
+    require_proof: bool = True                  # execute_with_confirmation needs a ConfirmationProof, not only the flag humanConfirmed
     proof_key_files: dict[str, str] = field(default_factory=dict)   # kind -> key file
 
 
@@ -202,7 +203,7 @@ def parse_autonomy_config(raw: object) -> AutonomyConfig:
     proof = raw.get("confirmationProof", {})
     if not isinstance(proof, dict) or set(proof) - {"required", "approvalKeyFile", "voiceKeyFile"}:
         raise AutonomyConfigError("confirmationProof must be an object with required, approvalKeyFile and voiceKeyFile")
-    required = proof.get("required", False)
+    required = proof.get("required", True)
     if not isinstance(required, bool):
         raise AutonomyConfigError("confirmationProof.required must be true or false")
     key_files: dict[str, str] = {}
@@ -212,7 +213,8 @@ def parse_autonomy_config(raw: object) -> AutonomyConfig:
             if not isinstance(path, str) or not path:
                 raise AutonomyConfigError(f"confirmationProof.{key} must be the path of a file")
             key_files[kind] = path
-    if required and not key_files:
+    # asked for in so many words, it needs a key; by default the node starts without one and simply lets nothing execute
+    if proof.get("required") is True and not key_files:
         raise AutonomyConfigError("confirmationProof.required needs approvalKeyFile or voiceKeyFile")
     return AutonomyConfig(enabled, default_level, sources, token_files, audit_file, sizes["auditMaxBytes"], sizes["auditMemory"], required, key_files)
 
