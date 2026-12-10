@@ -28,6 +28,7 @@ from .service_metrics import MetricsHandlerMixin
 from .family import check_family_status, family_status_to_dict, load_minimum_versions
 from .probe import health_to_dict, probe_family
 from .models import check_shared_models
+from .host_guard import HostGuardMixin
 
 
 def _write_json(handler: BaseHTTPRequestHandler, status: int, payload: object) -> None:
@@ -42,7 +43,7 @@ def _query_params(handler: BaseHTTPRequestHandler) -> dict[str, str]:
     return query_params(handler)  # a name that occurs twice is refused
 
 
-class Handler(HealthRouteMixin, MetricsHandlerMixin, BaseHTTPRequestHandler):
+class Handler(HostGuardMixin, HealthRouteMixin, MetricsHandlerMixin, BaseHTTPRequestHandler):
     server: "CognitiveNodeServer"
     metrics_service = "hydra-umc-cognitive-node"
     metrics_version = __version__
