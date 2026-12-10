@@ -58,7 +58,7 @@ def _call(tool: object, arguments: object = None) -> dict:
 
 def test_a_call_that_follows_the_declaration_is_accepted_and_returned_as_understood() -> None:
     result = _call("start_mission", {"mission": "pcb-1", "speed_percent": 50.0, "ratio": 1, "dry_run": True, "note": "slow down"})
-    assert result == {"accepted": True, "tool": "start_mission", "arguments": {"mission": "pcb-1", "speed_percent": 50, "ratio": 1.0, "dry_run": True, "note": "slow down"}, "reason": ""}
+    assert result == {"accepted": True, "tool": "start_mission", "category": "propose", "arguments": {"mission": "pcb-1", "speed_percent": 50, "ratio": 1.0, "dry_run": True, "note": "slow down"}, "reason": ""}
     assert type(result["arguments"]["speed_percent"]) is int and type(result["arguments"]["ratio"]) is float
 
 
@@ -124,6 +124,17 @@ def test_a_tool_that_stands_for_a_low_level_action_cannot_be_declared(name: str)
     raw = {"enabled": True, "tools": {name.lower(): {"description": "d", "arguments": {}}}}
     with pytest.raises(ToolsConfigError, match="low-level"):
         parse_tools_config(raw)
+
+
+def test_a_tool_is_a_proposal_unless_the_file_says_it_only_reads() -> None:
+    raw = {"enabled": True, "tools": {"move_arm": {"description": "d"}, "list_robots": {"description": "d", "category": "read"}}}
+    gate = ToolGate(parse_tools_config(raw))
+    assert gate.check({"tool": "move_arm"})["category"] == "propose"
+    assert gate.check({"tool": "list_robots"})["category"] == "read"
+    assert {tool["name"]: tool["category"] for tool in gate.describe()["tools"]} == {"move_arm": "propose", "list_robots": "read"}
+    for bad in ("execute", "", None, 1):
+        with pytest.raises(ToolsConfigError, match="category"):
+            parse_tools_config({"enabled": True, "tools": {"x": {"description": "d", "category": bad}}})
 
 
 def test_the_configuration_can_add_words_to_the_low_level_list_and_never_remove_one() -> None:
@@ -226,7 +237,7 @@ def test_the_routes_list_the_tools_and_check_a_call() -> None:
     with _server(_gate()) as base:
         status, body = _http(f"{base}/tools")
         assert status == 200 and [tool["name"] for tool in body["tools"]] == ["start_mission", "report_status"]
-        assert _http(f"{base}/tools/check", {"call": {"tool": "report_status"}}) == (200, {"accepted": True, "tool": "report_status", "arguments": {}, "reason": ""})
+        assert _http(f"{base}/tools/check", {"call": {"tool": "report_status"}}) == (200, {"accepted": True, "tool": "report_status", "category": "propose", "arguments": {}, "reason": ""})
         status, body = _http(f"{base}/tools/check", {"call": {"tool": "start_mission", "arguments": {"mission": "pcb-1", "speed_percent": 5}}})
         assert (status, body["accepted"], body["reason"]) == (200, False, "out_of_range:speed_percent")
         assert _http(f"{base}/tools/check", {})[1]["reason"] == "call_not_understood"

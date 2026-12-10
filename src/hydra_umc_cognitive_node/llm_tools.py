@@ -16,9 +16,14 @@ minimum and maximum) is advice; the check here is the rule. A call is accepted o
 The answer of the check is the call as it was understood (`accepted`), or the reason it was refused as a stable code. Nothing here
 carries out the call: the caller decides what an accepted call does, and a person still confirms what moves hardware (`autonomy.py`).
 
-No tool of low level can be declared: a name that stands for raw motion or raw bus access (`gcode`, `can_frame`, `register`, `jog`,
-`servo`, `gpio`, `shell`, `flash`, `firmware`, ...) is refused when the file is read, so a mistake in the file cannot hand the model the
-machine itself. The configuration may add words to that list, never remove one.
+Every tool has a category: `read` (it only looks) or `propose` (it asks for something, and whoever runs the loop must not carry it out
+without a person). A tool that declares none is `propose`, so only what the operator wrote down as reading counts as reading; the
+category travels with the answer of the check.
+
+As a second net against a mistake in the file, a name that stands for raw motion or raw bus access (`gcode`, `can_frame`, `register`,
+`jog`, `servo`, `gpio`, `shell`, `flash`, `firmware`, ...) is refused when the file is read. The configuration may add words to that list,
+never remove one. A list of words cannot catch every name (`move_arm`, `unlock_door`): what keeps a model away from the machine is that
+the caller executes nothing of category `propose` on its own.
 
 The route exists only when `HYDRA_UMC_COGNITIVE_NODE_TOOLS_CONFIG` names a file with `"enabled": true` (off by default). Every limit,
 name and description is in that file, none in the code.
@@ -46,7 +51,9 @@ LOW_LEVEL_PARTS = (
 )
 _NAME = re.compile(r"^[a-z][a-z0-9_]{0,47}$")
 _ARGUMENT = re.compile(r"^[a-z][a-z0-9_]{0,31}$")
-_TOOL_KEYS = {"description", "arguments"}
+CATEGORIES = ("read", "propose")
+DEFAULT_CATEGORY = "propose"
+_TOOL_KEYS = {"description", "arguments", "category"}
 _ARGUMENT_KEYS = {"type", "required", "enum", "min", "max", "pattern", "max_length"}
 _CONFIG_KEYS = {"enabled", "tools", "extra_low_level_parts"}
 
@@ -71,6 +78,7 @@ class ToolSpec:
     name: str
     description: str
     arguments: dict[str, ArgumentSpec] = field(default_factory=dict)
+    category: str = DEFAULT_CATEGORY
 
 
 @dataclass(frozen=True)
@@ -153,7 +161,10 @@ def parse_tools_config(raw: object) -> ToolsConfig:
         arguments_raw = spec.get("arguments", {})
         if not isinstance(arguments_raw, dict) or len(arguments_raw) > MAX_ARGUMENTS:
             raise ToolsConfigError(f"{name}.arguments is an object with at most {MAX_ARGUMENTS} arguments")
-        tools[name] = ToolSpec(name, spec["description"].strip(), {arg: _parse_argument(name, arg, body) for arg, body in arguments_raw.items()})
+        category = spec.get("category", DEFAULT_CATEGORY)
+        if category not in CATEGORIES:
+            raise ToolsConfigError(f"{name}.category must be one of {', '.join(CATEGORIES)}")
+        tools[name] = ToolSpec(name, spec["description"].strip(), {arg: _parse_argument(name, arg, body) for arg, body in arguments_raw.items()}, category)
     if enabled and not tools:
         raise ToolsConfigError("enabled needs at least one tool")
     return ToolsConfig(enabled, tools, parts)
@@ -244,7 +255,7 @@ class ToolGate:
             if reason is not None:
                 return {"accepted": False, "tool": name, "reason": reason}
             understood[argument] = value
-        return {"accepted": True, "tool": name, "arguments": understood, "reason": ""}
+        return {"accepted": True, "tool": name, "category": tool.category, "arguments": understood, "reason": ""}
 
     def describe(self) -> dict[str, Any]:
         """The tools as a JSON schema the model is shown (advice: the check above is the rule)."""
@@ -261,6 +272,6 @@ class ToolGate:
                     entry["pattern"], entry["maxLength"] = spec.pattern.pattern, spec.max_length
                 properties[argument] = entry
             required = [argument for argument, spec in tool.arguments.items() if spec.required]
-            tools.append({"name": tool.name, "description": tool.description,
+            tools.append({"name": tool.name, "description": tool.description, "category": tool.category,
                           "parameters": {"type": "object", "properties": properties, "required": required, "additionalProperties": False}})
         return {"tools": tools}

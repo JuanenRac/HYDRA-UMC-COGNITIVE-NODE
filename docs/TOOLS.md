@@ -25,7 +25,8 @@ A language model that can call a tool can be talked into calling it. The schema 
 
 * A tool has a name (lower case letters, digits and underscores), a description and the arguments it declares. A tool that is not listed does not exist.
 * An argument has a type (`string`, `integer`, `number`, `boolean`) and limits: an `enum`, or `min` and `max` for a number, or a `pattern` and a `max_length` for a text. A text without an enumeration or a shape cannot be declared, so a model cannot hand its own words to the machine. Arguments are required unless `required` is `false`.
-* A name that stands for raw motion or raw access (`gcode`, `can_frame`, `register`, `firmware`, `flash`, `shell`, `exec`, `gpio`, `pwm`, `servo`, `jog`, `serial`, `write_`, ...) is refused when the file is read. `extra_low_level_parts` adds words to that list; none can be removed.
+* A tool has a `category`: `read` (it only looks) or `propose` (it asks for something; the caller must not carry it out without a person). Without one it is `propose`. The answers of `GET /tools` and `POST /tools/check` carry it.
+* A name that stands for raw motion or raw access (`gcode`, `can_frame`, `register`, `firmware`, `flash`, `shell`, `exec`, `gpio`, `pwm`, `servo`, `jog`, `serial`, `write_`, ...) is refused when the file is read. `extra_low_level_parts` adds words to that list; none can be removed. This is only a second net: a list of words cannot catch every name (`move_arm`, `unlock_door`). The guarantee is in the loop of HYDRA-UMC-SERVER, which runs only its own readers and hands every other call back as a proposal.
 * At most 64 tools, 16 arguments each, 64 values in an enumeration.
 
 ## Routes
