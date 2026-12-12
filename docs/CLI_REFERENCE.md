@@ -73,13 +73,13 @@ siblings really checked out):
 
 ```
 $ hydra-umc-cognitive-node family-status
-Cognitive AI Node family status (workspace: C:\Users\juane\Documents\GitHub):
+Cognitive AI Node family status (workspace: <workspace-root>):
   HYDRA-UMC-VLA-ENGINE: v0.1.5, maturity=established, role=service
   HYDRA-UMC-VOICE-UI: v0.1.4, maturity=established, role=service
   HYDRA-UMC-SEMANTIC-PLANNER: v0.1.2, maturity=established, role=service
   HYDRA-UMC-DOCS-QA: v0.1.1, maturity=established, role=api
 
-Shared model weights: MISSING (C:\Users\juane\Documents\GitHub\HYDRA-UMC-COGNITIVE-NODE\models) - this node's own os/models weights have not been provisioned on this machine; children that need them will run in their own honest degraded/no-hardware mode.
+Shared model weights: MISSING (<workspace-root>\HYDRA-UMC-COGNITIVE-NODE\models) - this node's own os/models weights have not been provisioned on this machine; children that need them will run in their own honest degraded/no-hardware mode.
 
 All 4 children present.
 $ echo $?

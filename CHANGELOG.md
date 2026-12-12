@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+- **The example output in `docs/CLI_REFERENCE.md` no longer shows a folder of a user profile:** the workspace and the model folder are written as `<workspace-root>`. `tools/extra_checks.py` also fails when a versioned text file holds a path into a user profile (`C:/Users/<name>/...`, with backslashes or seen from WSL), tested in `tests/test_profile_paths.py`.
+
 ## [0.2.4] - Hardening and fixes
 
 - **Saying "a person confirmed it" is no longer enough to execute (behaviour change):** `execute_with_confirmation` was granted on the flag `humanConfirmed` that the caller sends. It now needs the signed proof of that action (`confirmationProof` with `approvalKeyFile` or `voiceKeyFile`); with no key configured the answer is `needs_confirmation`. `"confirmationProof": {"required": false}` restores the old behaviour.
