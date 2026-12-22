@@ -8,6 +8,10 @@ All notable changes to this project are documented here.
 
 - The name and e-mail of the author are now in the file headers.
 
+### Fixed
+
+- Checking an audit log that holds a line which is a JSON array now names that line as not being a log line (`ValueError`) instead of failing with a `TypeError`.
+
 ### Tests
 
 - `tests/test_coverage_gaps.py` covers the limits and failures that had no test: the weight probe (inspection limit, empty files, suffix case, filesystem errors), the Hailo backend failing closed (no runtime, device refusing the model, failed generation then recovery), the simulator without facts, the autonomy configuration (more than 256 sources, bad confirmation proof, audit sizes out of range), the audit log reopened over damaged lines, the chain check on lines that are not log lines, and the busy and statistics answers of the routes.

@@ -282,7 +282,7 @@ def verify_chain(lines: list[str]) -> int:
         try:
             line = json.loads(text)
             digest = line.pop("hash")
-        except (ValueError, KeyError, AttributeError) as error:
+        except (ValueError, KeyError, AttributeError, TypeError) as error:
             raise ValueError(f"line {number} is not a log line") from error
         if prev is not None and line.get("prev") != prev:
             raise ValueError(f"line {number} does not follow the previous one")
