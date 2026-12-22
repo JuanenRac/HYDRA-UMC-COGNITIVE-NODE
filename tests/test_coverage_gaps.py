@@ -32,11 +32,16 @@ from hydra_umc_cognitive_node.manifest import read_child_manifest
 
 # ------------------------------------------------------------------------------------------------------------ model weights
 def test_the_weight_probe_gives_up_after_the_inspection_limit(tmp_path: Path) -> None:
+    # the files of a directory are walked before those of its sub-directories, whatever order the system lists them in
     (tmp_path / "a.txt").write_text("x", encoding="utf-8")
-    (tmp_path / "b.hef").write_bytes(b"weights")
+    (tmp_path / "b.txt").write_text("x", encoding="utf-8")
+    (tmp_path / "models").mkdir()
+    (tmp_path / "models" / "c.hef").write_bytes(b"weights")
     assert model_weights.contains_model_artifact(tmp_path) is True
-    # the walk stops before it reaches the second file: a huge tree is never walked to the end
-    assert model_weights.contains_model_artifact(tmp_path, max_files=1) is False
+    assert model_weights.contains_model_artifact(tmp_path, max_files=3) is True
+    # the walk stops before it reaches the artifact: a huge tree is never walked to the end
+    assert model_weights.contains_model_artifact(tmp_path, max_files=2) is False
+    assert model_weights.contains_model_artifact(tmp_path, max_files=0) is False
 
 
 def test_the_weight_probe_ignores_empty_files_and_other_suffixes(tmp_path: Path) -> None:

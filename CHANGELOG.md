@@ -14,7 +14,7 @@ All notable changes to this project are documented here.
 
 ### Tests
 
-- `tests/test_coverage_gaps.py` covers the limits and failures that had no test: the weight probe (inspection limit, empty files, suffix case, filesystem errors), the Hailo backend failing closed (no runtime, device refusing the model, failed generation then recovery), the simulator without facts, the autonomy configuration (more than 256 sources, bad confirmation proof, audit sizes out of range), the audit log reopened over damaged lines, the chain check on lines that are not log lines, and the busy and statistics answers of the routes.
+- `tests/test_coverage_gaps.py` covers the limits and failures that had no test: the weight probe (inspection limit, checked the same whatever order the file system lists a directory in, empty files, suffix case, filesystem errors), the Hailo backend failing closed (no runtime, device refusing the model, failed generation then recovery), the simulator without facts, the autonomy configuration (more than 256 sources, bad confirmation proof, audit sizes out of range), the audit log reopened over damaged lines, the chain check on lines that are not log lines, and the busy and statistics answers of the routes.
 
 ## [0.2.5] - No user profile folder in the CLI reference, a stricter check and no scheduled workflows
 
