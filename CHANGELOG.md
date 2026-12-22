@@ -8,6 +8,10 @@ All notable changes to this project are documented here.
 
 - The name and e-mail of the author are now in the file headers.
 
+### Tests
+
+- `tests/test_coverage_gaps.py` covers the limits and failures that had no test: the weight probe (inspection limit, empty files, suffix case, filesystem errors), the Hailo backend failing closed (no runtime, device refusing the model, failed generation then recovery), the simulator without facts, the autonomy configuration (more than 256 sources, bad confirmation proof, audit sizes out of range), the audit log reopened over damaged lines, the chain check on lines that are not log lines, and the busy and statistics answers of the routes.
+
 ## [0.2.5] - No user profile folder in the CLI reference, a stricter check and no scheduled workflows
 
 - **The shared project tool is refreshed:** `doctor` counts a CHANGELOG note written right under the version heading, and the ecosystem release check reports a clear problem when `repositories` is not a list.
