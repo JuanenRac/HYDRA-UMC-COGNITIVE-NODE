@@ -159,6 +159,16 @@ unit on the same physical board:
   honestly (empty-but-present counts as missing) instead of letting an
   operator assume readiness from child presence alone.
 
+## 🖼️ Screenshots
+
+Captured on a test bench with made-up sample data and no real installation behind them.
+
+<p align="center">
+  <img src="images/screenshots/family.png" alt="Family status" width="100%">
+</p>
+
+<p align="center"><em>`family-status` reads the four services of the node and reports their version and maturity.</em></p>
+
 ## ✨ Features
 
 * 🧠 **Local LLM Execution:** Hardware-accelerated inference for quantized models (Llama/Mistral). *(planned - needs the real Hailo-10 model runtime)*
@@ -353,7 +363,7 @@ HYDRA-UMC-COGNITIVE-NODE/
 ├── models/                                      shared model weights
 ├── os/                                          notes of the OS layer
 ├── tools/                                       build and test runner, version bump, CI validator, README and picture generators and checks
-├── images/                                      banner and the pictures of the README
+├── images/                                      README banner and screenshots
 ├── .github/                                     CI workflow and issue templates
 ├── pyproject.toml                               package metadata and dependencies
 ├── hydra-umc.project.json                       manifest: version, maturity, family

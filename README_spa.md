@@ -166,6 +166,16 @@ como una sola unidad cognitiva sobre la misma placa física:
   ausente) en vez de dejar que un operador asuma disponibilidad solo por
   la presencia de los hijos.
 
+## 🖼️ Capturas de pantalla
+
+Capturadas en un banco de pruebas con datos de ejemplo inventados y sin ninguna instalación real detrás.
+
+<p align="center">
+  <img src="images/screenshots/family.png" alt="Estado de la familia" width="100%">
+</p>
+
+<p align="center"><em>`family-status` lee los cuatro servicios del nodo e informa de su versión y madurez.</em></p>
+
 ## ✨ Funciones
 
 * 🧠 **Ejecución de LLM Local:** Inferencia acelerada por hardware para modelos cuantizados (Llama/Mistral). *(planeado - necesita el runtime real de modelos de Hailo-10)*
@@ -363,7 +373,7 @@ HYDRA-UMC-COGNITIVE-NODE/
 ├── models/                                      pesos de modelos compartidos
 ├── os/                                          notas de la capa del SO
 ├── tools/                                       ejecutor de compilación y pruebas, subida de versión, validador de CI, generadores y comprobaciones de README e imágenes
-├── images/                                      banner y las imágenes del README
+├── images/                                      Banner y capturas del README
 ├── .github/                                     flujo de CI y plantillas de incidencias
 ├── pyproject.toml                               metadatos del paquete y dependencias
 ├── hydra-umc.project.json                       manifiesto: versión, madurez, familia

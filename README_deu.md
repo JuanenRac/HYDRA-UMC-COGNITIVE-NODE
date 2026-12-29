@@ -169,6 +169,16 @@ zu agieren:
   aber vorhanden zählt als fehlend), statt einen Betreiber allein aus der
   Präsenz der Kinder auf Bereitschaft schließen zu lassen.
 
+## 🖼️ Screenshots
+
+Aufgenommen auf einem Prüfstand mit erfundenen Beispieldaten und ohne eine echte Anlage dahinter.
+
+<p align="center">
+  <img src="images/screenshots/family.png" alt="Familienstatus" width="100%">
+</p>
+
+<p align="center"><em>`family-status` liest die vier Dienste des Knotens und meldet Version und Reifegrad.</em></p>
+
 ## ✨ Funktionen
 
 * 🧠 **Lokale LLM-Ausführung:** Hardwarebeschleunigte Inferenz für quantisierte Modelle (Llama/Mistral). *(geplant - benötigt die echte Hailo-10-Modell-Laufzeitumgebung)*
@@ -372,7 +382,7 @@ HYDRA-UMC-COGNITIVE-NODE/
 ├── models/                                      gemeinsame Modellgewichte
 ├── os/                                          Notizen zur OS-Schicht
 ├── tools/                                       Build- und Testläufer, Versionserhöhung, CI-Prüfer, README- und Bildgeneratoren samt Prüfungen
-├── images/                                      Banner und die Bilder der README
+├── images/                                      README-Banner und Screenshots
 ├── .github/                                     CI-Workflow und Issue-Vorlagen
 ├── pyproject.toml                               Paketmetadaten und Abhängigkeiten
 ├── hydra-umc.project.json                       Manifest: Version, Reifegrad, Familie
