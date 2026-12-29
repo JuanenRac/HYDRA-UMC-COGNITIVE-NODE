@@ -117,6 +117,16 @@ flowchart TB
 * **为何兄弟清单的读取被限制在 64 KiB 以内。** 本生态系统中每一份真实的清单大小都在几百字节到几 KiB 之间——一个清单被替换成超大文件的、损坏或恶意的检出，绝不能让一次常规的就绪检查无限制地将数据加载到内存中。它会像任何其他格式错误的清单一样降级为 `None`。
 * **为何 `family-status` 会报告 `models/`，即使本节点自身并不运行任何模型。** "兄弟仓库已被检出"和"它们所需的共享权重确实存在"是两个不同的真实事实——`models.py` 的 `check_shared_models()` 会诚实地检查后者（为空但存在也算作缺失），而不是让操作者仅凭子项目的存在就假定就绪。
 
+## 🖼️ 屏幕截图
+
+在测试台上使用虚构的示例数据截取，背后没有真实的安装。
+
+<p align="center">
+  <img src="images/screenshots/family.png" alt="系列状态" width="100%">
+</p>
+
+<p align="center"><em>`family-status` 读取该节点的四个服务并报告其版本和成熟度。</em></p>
+
 ## ✨ 功能
 
 * 🧠 **本地 LLM 执行：** 针对量化模型（Llama/Mistral）的硬件加速推理。*（计划中——需要真实的 Hailo-10 模型运行时）*
@@ -287,7 +297,7 @@ HYDRA-UMC-COGNITIVE-NODE/
 ├── models/                                      共享模型权重
 ├── os/                                          操作系统层说明
 ├── tools/                                       构建与测试运行器、版本提升、CI 校验、README 与图片的生成和检查
-├── images/                                      横幅图与 README 的图片
+├── images/                                      README 横幅和截图
 ├── .github/                                     CI 工作流和 Issue 模板
 ├── pyproject.toml                               包元数据与依赖
 ├── hydra-umc.project.json                       清单：版本、成熟度、系列
