@@ -303,7 +303,7 @@ HYDRA-UMC-COGNITIVE-NODE/
 │   ├── npu.py                                   アクセラレーターの予算
 │   ├── family_mqtt.py                           保持された MQTT トピックのファミリー状態
 │   └── api.py main.py                           HTTP の窓口とコマンドライン
-├── tests/                                       56 件
+├── tests/                                       565 件
 ├── docs/                                        コマンドラインのリファレンス
 ├── models/                                      共有モデルの重み
 ├── os/                                          OS 層のメモ

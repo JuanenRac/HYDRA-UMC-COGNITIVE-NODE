@@ -292,7 +292,7 @@ HYDRA-UMC-COGNITIVE-NODE/
 │   ├── npu.py                                   加速器预算
 │   ├── family_mqtt.py                           保留 MQTT 主题上的家族状态
 │   └── api.py main.py                           HTTP 接口与命令行
-├── tests/                                       56 项测试
+├── tests/                                       565 项测试
 ├── docs/                                        命令行参考
 ├── models/                                      共享模型权重
 ├── os/                                          操作系统层说明
