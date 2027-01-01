@@ -356,7 +356,7 @@ HYDRA-UMC-COGNITIVE-NODE/
 │   ├── npu.py                                   orçamento do acelerador
 │   ├── family_mqtt.py                           a família num tópico MQTT retido
 │   └── api.py main.py                           interface HTTP e linha de comandos
-├── tests/                                       56 testes
+├── tests/                                       565 testes
 ├── docs/                                        a referência da linha de comandos
 ├── models/                                      pesos de modelos partilhados
 ├── os/                                          notas da camada do SO

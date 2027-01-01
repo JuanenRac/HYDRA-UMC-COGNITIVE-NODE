@@ -377,7 +377,7 @@ HYDRA-UMC-COGNITIVE-NODE/
 │   ├── npu.py                                   Budget des Beschleunigers
 │   ├── family_mqtt.py                           die Familie auf einem retained MQTT-Topic
 │   └── api.py main.py                           HTTP-Schnittstelle und Kommandozeile
-├── tests/                                       56 Tests
+├── tests/                                       565 Tests
 ├── docs/                                        die Kommandozeilen-Referenz
 ├── models/                                      gemeinsame Modellgewichte
 ├── os/                                          Notizen zur OS-Schicht
